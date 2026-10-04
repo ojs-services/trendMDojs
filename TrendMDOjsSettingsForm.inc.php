@@ -75,7 +75,7 @@ class TrendMDOjsSettingsForm extends Form {
 	 * @copydoc Form::execute()
 	 */
 	function execute(...$functionArgs) {
-		$identifier = strtolower(trim($this->getData('trendMDIdentifier')));
+		$identifier = strtolower(trim((string) $this->getData('trendMDIdentifier')));
 		$this->_plugin->updateSetting($this->_contextId, 'trendMDIdentifier', $identifier, 'string');
 
 		$position = $this->getData('widgetPosition');
@@ -84,7 +84,7 @@ class TrendMDOjsSettingsForm extends Form {
 		}
 		$this->_plugin->updateSetting($this->_contextId, 'widgetPosition', $position, 'string');
 
-		$cssClass = preg_replace('/[^a-zA-Z0-9\-_ ]/', '', trim($this->getData('customCssClass')));
+		$cssClass = preg_replace('/[^a-zA-Z0-9\-_ ]/', '', trim((string) $this->getData('customCssClass')));
 		$this->_plugin->updateSetting($this->_contextId, 'customCssClass', $cssClass, 'string');
 
 		parent::execute(...$functionArgs);

@@ -41,7 +41,7 @@ msgid "plugins.generic.trendMDojs.settings.identifierHelp"
 msgstr "TrendMD tarafından derginize atanmış benzersiz tanımlayıcı. Format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 
 msgid "plugins.generic.trendMDojs.settings.confirmNoIdentifier"
-msgstr "Tanımlayıcı girilmedi. Makale sayfalarında öneriler yerine bir bilgilendirme notu görünecektir. Yine de kaydetmek istiyor musunuz?"
+msgstr "Tanımlayıcı girilmedi. Makale sayfalarında öneriler yerine yalnızca dergi yöneticilerinin gördüğü bir bilgilendirme notu görünecektir. Yine de kaydetmek istiyor musunuz?"
 
 msgid "plugins.generic.trendMDojs.settings.displaySection"
 msgstr "Görüntüleme Seçenekleri"
@@ -98,4 +98,4 @@ msgid "plugins.generic.trendMDojs.validate.error"
 msgstr "Doğrulama başarısız oldu. Lütfen tekrar deneyin."
 
 msgid "plugins.generic.trendMDojs.placeholder.message"
-msgstr "Bu eklenti aktif ancak dergi tanımlayıcısı yapılandırılmamıştır. Lütfen eklenti ayarlarından TrendMD UUID'nizi girin veya kullanmıyorsanız eklentiyi devre dışı bırakın."
+msgstr "Bu eklenti aktif ancak dergi tanımlayıcısı yapılandırılmamıştır. Lütfen eklenti ayarlarından TrendMD UUID'nizi girin veya kullanmıyorsanız eklentiyi devre dışı bırakın. Bu notu yalnızca dergi yöneticileri görür."

@@ -9,19 +9,20 @@
 
 <script>
 	$(function() {ldelim}
-		$('#trendMDOjsSettingsForm').pkpHandler('$.pkp.controllers.form.AjaxFormHandler');
-
-		// Confirm save without identifier
+		// Confirm save without identifier. Bound before the form handler,
+		// so that cancelling stops the handler's own submit listener too.
 		$('#trendMDOjsSettingsForm').on('submit', function(e) {ldelim}
 			var idVal = $.trim($('input[name="trendMDIdentifier"]').val() || $('#trendMDIdentifier').val());
 			if (!idVal) {ldelim}
-				if (!confirm('{translate key="plugins.generic.trendMDojs.settings.confirmNoIdentifier"}')) {ldelim}
+				if (!confirm('{translate|escape:"javascript" key="plugins.generic.trendMDojs.settings.confirmNoIdentifier"}')) {ldelim}
 					e.preventDefault();
 					e.stopImmediatePropagation();
 					return false;
 				{rdelim}
 			{rdelim}
 		{rdelim});
+
+		$('#trendMDOjsSettingsForm').pkpHandler('$.pkp.controllers.form.AjaxFormHandler');
 
 		// Validate identifier
 		$('#trendMDOjsValidateBtn').on('click', function(e) {ldelim}
@@ -31,7 +32,7 @@
 			var idVal = $.trim($('input[name="trendMDIdentifier"]').val() || $('#trendMDIdentifier').val());
 
 			$btn.prop('disabled', true);
-			$result.html('<span style="color:#666;">{translate key="plugins.generic.trendMDojs.validate.checking"}</span>');
+			$result.html('<span style="color:#666;">{translate|escape:"javascript" key="plugins.generic.trendMDojs.validate.checking"}</span>');
 
 			$.ajax({ldelim}
 				url: '{url router=$smarty.const.ROUTE_COMPONENT op="manage" category="generic" plugin=$pluginName verb="validateIdentifier" escape=false}',
@@ -52,11 +53,11 @@
 						{rdelim}
 						$result.html(html);
 					{rdelim} catch(err) {ldelim}
-						$result.html('<span style="color:#c62828;">&#10007; {translate key="plugins.generic.trendMDojs.validate.error"}</span>');
+						$result.html('<span style="color:#c62828;">&#10007; {translate|escape:"javascript" key="plugins.generic.trendMDojs.validate.error"}</span>');
 					{rdelim}
 				{rdelim},
 				error: function() {ldelim}
-					$result.html('<span style="color:#c62828;">&#10007; {translate key="plugins.generic.trendMDojs.validate.error"}</span>');
+					$result.html('<span style="color:#c62828;">&#10007; {translate|escape:"javascript" key="plugins.generic.trendMDojs.validate.error"}</span>');
 				{rdelim},
 				complete: function() {ldelim}
 					$btn.prop('disabled', false);

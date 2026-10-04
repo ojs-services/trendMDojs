@@ -41,7 +41,7 @@ msgid "plugins.generic.trendMDojs.settings.identifierHelp"
 msgstr "The unique identifier assigned to your journal by TrendMD. Format: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
 
 msgid "plugins.generic.trendMDojs.settings.confirmNoIdentifier"
-msgstr "No identifier entered. A placeholder notice will appear on article pages instead of recommendations. Save anyway?"
+msgstr "No identifier entered. Instead of recommendations, article pages will show a placeholder notice that only journal managers can see. Save anyway?"
 
 msgid "plugins.generic.trendMDojs.settings.displaySection"
 msgstr "Display Options"
@@ -98,4 +98,4 @@ msgid "plugins.generic.trendMDojs.validate.error"
 msgstr "Validation failed. Please try again."
 
 msgid "plugins.generic.trendMDojs.placeholder.message"
-msgstr "This plugin is active but no journal identifier has been configured. Please enter your TrendMD UUID in the plugin settings, or disable the plugin."
+msgstr "This plugin is active but no journal identifier has been configured. Please enter your TrendMD UUID in the plugin settings, or disable the plugin. Only journal managers see this notice."

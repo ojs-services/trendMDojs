@@ -1,5 +1,7 @@
 # OJS için TrendMD Öneri Aracı Eklentisi
 
+[English](README.md)
+
 [TrendMD](https://www.trendmd.com/) makale öneri aracını OJS 3.3+ dergi makale sayfalarına entegre eder.
 
 Tema dosyalarında düzenleme gerektirmez — derginizin TrendMD tanımlayıcısını girin, eklenti gerisini halleder.
@@ -19,7 +21,7 @@ Tema dosyalarında düzenleme gerektirmez — derginizin TrendMD tanımlayıcıs
 - **Dergiye Özel Yapılandırma** — Her dergi bağlamı kendi TrendMD tanımlayıcısını saklar. Çoklu dergi kurulumlarını tam olarak destekler.
 - **Yapılandırılabilir Konum** — Aracı özetin altına, kenar çubuğuna veya sayfa alt bilgisine yerleştirin.
 - **UUID Doğrulama** — Kaydetmeden önce tanımlayıcı formatını kontrol eden doğrulama butonu.
-- **Yer Tutucu Modu** — Tanımlayıcı yapılandırılmadığında araç konumunda görünür bir bildirim gösterilir. Böylece yöneticiler canlıya almadan önce yerleşimi doğrulayabilir.
+- **Yer Tutucu Modu** — Tanımlayıcı yapılandırılmadığında, oturum açmış dergi yöneticileri araç konumunda bir bildirim görür; böylece canlıya almadan önce yerleşimi doğrulayabilirler. Diğer ziyaretçiler hiçbir şey görmez.
 - **Özel CSS Sınıfı** — Temaya özel stil için araç kapsayıcısına kendi sınıf adınızı ekleyin.
 - **İki Dilli Arayüz** — İngilizce ve Türkçe.
 
@@ -74,7 +76,7 @@ PHP 7.4, 8.0, 8.1 ve 8.2 üzerinde OJS 3.3.x ile test edilmiştir. Default, Manu
 
 ## Lisans
 
-GNU Genel Kamu Lisansı v3. Detaylar için [COPYING](COPYING) dosyasına bakın.
+GNU Genel Kamu Lisansı v3. Ayrıntılar için OJS kurulumunuzdaki `docs/COPYING` dosyasına ya da <https://www.gnu.org/licenses/gpl-3.0.html> adresine bakın.
 
 ## Destek
 

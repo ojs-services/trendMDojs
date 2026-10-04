@@ -1,5 +1,7 @@
 # TrendMD Widget Plugin for OJS
 
+[Türkçe](README_TR.md)
+
 Integrates the [TrendMD](https://www.trendmd.com/) article recommendation widget into OJS 3.3+ journal article pages.
 
 No template editing required — enter your journal's TrendMD identifier and the plugin handles the rest.
@@ -19,7 +21,7 @@ No template editing required — enter your journal's TrendMD identifier and the
 - **Per-Journal Configuration** — Each journal context stores its own TrendMD identifier, fully supporting multi-journal OJS installations.
 - **Configurable Position** — Place the widget below the abstract, in the sidebar, or in the page footer.
 - **UUID Validation** — Built-in validation button checks the identifier format before saving.
-- **Placeholder Mode** — When no identifier is configured, a visible notice appears at the widget position so administrators can verify placement before going live.
+- **Placeholder Mode** — When no identifier is configured, signed-in journal managers see a notice at the widget position, so they can verify placement before going live. Other visitors see nothing.
 - **Custom CSS Class** — Add your own class to the widget wrapper for theme-specific styling.
 - **Bilingual Interface** — English and Turkish.
 
@@ -74,7 +76,7 @@ Tested with OJS 3.3.x on PHP 7.4, 8.0, 8.1, and 8.2. Compatible with Default, Ma
 
 ## License
 
-GNU General Public License v3. See [COPYING](COPYING) for details.
+GNU General Public License v3. See the `docs/COPYING` file of your OJS installation or <https://www.gnu.org/licenses/gpl-3.0.html>.
 
 ## Support
 

@@ -133,7 +133,7 @@ class TrendMDOjsPlugin extends GenericPlugin {
 				return new JSONMessage(true, $form->fetch($request));
 
 			case 'validateIdentifier':
-				$identifier = trim($request->getUserVar('trendMDIdentifier'));
+				$identifier = trim((string) $request->getUserVar('trendMDIdentifier'));
 				$result = $this->validateIdentifier($identifier);
 				return new JSONMessage(true, json_encode($result));
 		}
@@ -176,7 +176,7 @@ class TrendMDOjsPlugin extends GenericPlugin {
 			return false;
 		}
 
-		$identifier = trim($this->getSetting((int) $context->getId(), 'trendMDIdentifier'));
+		$identifier = trim((string) $this->getSetting((int) $context->getId(), 'trendMDIdentifier'));
 		if (empty($identifier)) {
 			return false;
 		}
@@ -199,9 +199,9 @@ class TrendMDOjsPlugin extends GenericPlugin {
 	/**
 	 * Render the TrendMD widget container at the chosen position.
 	 *
-	 * When no identifier is configured the plugin renders a visible
-	 * placeholder so administrators can verify the position is correct
-	 * before entering their TrendMD UUID.
+	 * When no identifier is configured the plugin renders a placeholder
+	 * so journal managers can verify the position is correct before
+	 * entering their TrendMD UUID. Other visitors get no output.
 	 *
 	 * @param $hookName string
 	 * @param $params array
@@ -225,8 +225,12 @@ class TrendMDOjsPlugin extends GenericPlugin {
 		}
 		$rendered[$contextId] = true;
 
-		$identifier = trim($this->getSetting($contextId, 'trendMDIdentifier'));
-		$cssClass = preg_replace('/[^a-zA-Z0-9\-_ ]/', '', trim($this->getSetting($contextId, 'customCssClass')));
+		$identifier = trim((string) $this->getSetting($contextId, 'trendMDIdentifier'));
+		if (empty($identifier) && !$this->_isManager($request, $contextId)) {
+			return false;
+		}
+
+		$cssClass = preg_replace('/[^a-zA-Z0-9\-_ ]/', '', trim((string) $this->getSetting($contextId, 'customCssClass')));
 		$wrapperClass = 'trendmd_ojs_widget' . (!empty($cssClass) ? ' ' . $cssClass : '');
 
 		$html = '<div class="' . htmlspecialchars($wrapperClass, ENT_QUOTES, 'UTF-8') . '">';
@@ -259,7 +263,7 @@ class TrendMDOjsPlugin extends GenericPlugin {
 	 * @return array Associative array with 'valid' (bool) and 'messages' (array)
 	 */
 	function validateIdentifier($identifier) {
-		$identifier = trim($identifier);
+		$identifier = trim((string) $identifier);
 
 		if (empty($identifier)) {
 			return array(
@@ -315,5 +319,22 @@ class TrendMDOjsPlugin extends GenericPlugin {
 		$request = Application::get()->getRequest();
 		$context = $request->getContext();
 		return $context ? (int) $context->getId() : CONTEXT_SITE;
+	}
+
+	/**
+	 * Whether the current user is a manager of the journal or a site administrator.
+	 *
+	 * @param $request PKPRequest
+	 * @param $contextId int
+	 * @return bool
+	 */
+	private function _isManager($request, $contextId) {
+		$user = $request->getUser();
+		if (!$user) {
+			return false;
+		}
+		$roleDao = DAORegistry::getDAO('RoleDAO');
+		return $roleDao->userHasRole($contextId, $user->getId(), ROLE_ID_MANAGER)
+			|| $roleDao->userHasRole(CONTEXT_SITE, $user->getId(), ROLE_ID_SITE_ADMIN);
 	}
 }
