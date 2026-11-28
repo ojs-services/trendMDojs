@@ -81,6 +81,6 @@ GNU General Public License v3. See the `docs/COPYING` file of your OJS installat
 ## Support
 
 - [GitHub Issues](https://github.com/ojs-services/trendMDojs/issues)
-- [OJS Services](https://ojsservices.com)
+- [OJS Services](https://ojs-services.com)
 
 Developed by **OJS Services**
