@@ -2,7 +2,7 @@
 
 [Türkçe](README_TR.md)
 
-Integrates the [TrendMD](https://www.trendmd.com/) article recommendation widget into OJS 3.3+ journal article pages.
+Integrates the [TrendMD](https://www.trendmd.com/) article recommendation widget into OJS 3.3 journal article pages.
 
 No template editing required — enter your journal's TrendMD identifier and the plugin handles the rest.
 
@@ -23,11 +23,11 @@ No template editing required — enter your journal's TrendMD identifier and the
 - **UUID Validation** — Built-in validation button checks the identifier format before saving.
 - **Placeholder Mode** — When no identifier is configured, signed-in journal managers see a notice at the widget position, so they can verify placement before going live. Other visitors see nothing.
 - **Custom CSS Class** — Add your own class to the widget wrapper for theme-specific styling.
-- **Bilingual Interface** — English and Turkish.
+- **Bilingual Interface** — English and Turkish. In any other interface language the plugin's texts appear in English.
 
 ## Requirements
 
-- OJS 3.3.0 or later
+- OJS 3.3 (3.3.0.x). OJS 3.4 and 3.5 are not supported.
 - PHP 7.4 – 8.2
 - A [TrendMD](https://www.trendmd.com/) account with a journal identifier
 
@@ -66,13 +66,19 @@ The widget will appear on article pages once a valid identifier is saved.
 | Article Details | `Templates::Article::Details` | Sidebar area |
 | Page Footer | `Templates::Article::Footer::PageFooter` | Bottom of the article page |
 
+Each position needs a theme that calls the listed hook on the article page. If the widget does not appear at a position, the active theme does not call that hook; choose another position.
+
 ## Multi-Journal Support
 
 Each journal in an OJS installation stores its own TrendMD identifier independently. Configure each journal through its own plugin settings.
 
 ## Compatibility
 
-Tested with OJS 3.3.x on PHP 7.4, 8.0, 8.1, and 8.2. Compatible with Default, Manuscript, Bootstrap3, Health Sciences, and custom themes.
+OJS 3.3.x on PHP 7.4, 8.0, 8.1 and 8.2. Works with any theme that calls the standard OJS article page hooks (see Widget Positions).
+
+## Troubleshooting
+
+If a text of the plugin appears as `##plugins.generic.trendMDojs…##` after you installed an older version over a newer one, clear the data cache (Administration → Clear Data Caches).
 
 ## License
 
